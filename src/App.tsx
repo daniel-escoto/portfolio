@@ -16,11 +16,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen transition-colors duration-700 hour-page">
-      <div className="grid h-dvh min-h-0 w-full grid-rows-[minmax(0,2fr)_minmax(0,1fr)] overflow-hidden">
-        <div className="flex min-h-0 items-center justify-center px-4 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 lg:px-8">
+      <div className="flex h-dvh min-h-0 w-full flex-col overflow-x-hidden">
+        <div className="flex h-[66.67dvh] shrink-0 flex-col items-center overflow-visible px-4 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 lg:px-8">
           <Artwork hour={hour} />
         </div>
-        <div className="flex min-h-0 flex-col items-center justify-end px-4 pb-[max(2.5rem,calc(env(safe-area-inset-bottom,0px)+4.5rem))] sm:px-6 lg:px-8 lg:pb-[max(3.5rem,env(safe-area-inset-bottom))]">
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-end px-4 pb-[max(2.5rem,calc(env(safe-area-inset-bottom,0px)+4.5rem))] sm:px-6 lg:px-8 lg:pb-[max(3.5rem,env(safe-area-inset-bottom))] [@media(max-height:500px)]:pb-[max(3.25rem,calc(env(safe-area-inset-bottom,0px)+2.75rem))]">
           <Hero />
         </div>
       </div>
