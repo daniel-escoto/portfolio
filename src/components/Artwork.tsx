@@ -8,14 +8,14 @@ export default function Artwork({ hour }: ArtworkProps) {
   const artwork = getHourArtwork(hour);
 
   return (
-    <div id="artwork" className="my-auto flex w-full max-w-2xl flex-col items-center">
+    <div id="artwork" className="flex w-full max-w-2xl shrink-0 flex-col items-center">
       {/* Shrink-wrap to the painting; caption uses the image width, not the text width. */}
       <div className="inline-flex max-w-full flex-col items-stretch">
         <img
           key={artwork.image}
           src={artwork.image}
           alt={`${artwork.title} by ${artwork.artist}, ${artwork.date}`}
-          className="mx-auto block h-auto w-auto max-h-[min(calc(66.67dvh-2rem),calc(100dvh-16.25rem))] max-w-full shrink-0 object-contain animate-hour-fade lg:max-h-[min(calc(66.67dvh-1.75rem),calc(100dvh-14.75rem))] [@media(max-height:500px)]:max-h-[min(32dvh,calc(100dvh-18.5rem))]"
+          className="mx-auto block h-auto w-auto max-h-[min(calc(66.67dvh-2rem),calc(100dvh-16.25rem))] max-w-full shrink-0 object-contain animate-hour-fade lg:max-h-[min(calc(66.67dvh-1.75rem),calc(100dvh-14.75rem))] [@media(max-height:500px)]:max-h-[min(28dvh,calc(100dvh-20rem))]"
           loading="eager"
         />
         <div

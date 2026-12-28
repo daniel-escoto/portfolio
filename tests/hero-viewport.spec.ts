@@ -120,12 +120,16 @@ async function assertArtworkCenteredInTopTwoThirds(page: Page) {
   }
 
   const topRegionBottom = (viewport!.height * 2) / 3;
-  expect(imageBox!.y + imageBox!.height).toBeLessThanOrEqual(topRegionBottom + 4);
+  // Tall paintings still occupy the upper viewport; wide ones may sit lower
+  // when the painting+caption block is centered above the pinned name.
   expect(imageBox!.y).toBeGreaterThan(8);
+  expect(imageBox!.y + imageBox!.height).toBeLessThan(titleBox!.y);
 
-  // Caption stays above the pinned name with a readable gap.
+  // Caption stays above the pinned name, with leftover space split rather
+  // than all landing under the caption. Cap keeps the pair from detaching.
   const gapCapToName = titleBox!.y - (captionBox!.y + captionBox!.height);
   expect(gapCapToName).toBeGreaterThanOrEqual(16);
+  expect(gapCapToName).toBeLessThanOrEqual(120);
   expect(captionBox!.y + captionBox!.height).toBeLessThan(titleBox!.y);
 }
 
