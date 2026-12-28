@@ -82,31 +82,55 @@ async function assertArtworkCenteredInTopTwoThirds(page: Page) {
   const artwork = page.locator("#artwork");
   const artworkImage = artwork.locator("img").first();
   const caption = artwork.locator("img + div");
+  const heroTitle = page.locator("#hero h1");
 
   await expect(artworkImage).toBeVisible();
   await expect(caption).toBeVisible();
+  await expect(heroTitle).toBeVisible();
 
   const imageBox = await artworkImage.boundingBox();
   const captionBox = await caption.boundingBox();
+  const titleBox = await heroTitle.boundingBox();
   const viewport = page.viewportSize();
 
   expect(imageBox).not.toBeNull();
   expect(captionBox).not.toBeNull();
+  expect(titleBox).not.toBeNull();
   expect(viewport).not.toBeNull();
 
-  const topRegionBottom = (viewport!.height * 2) / 3;
-  const blockTop = imageBox!.y;
-  const blockBottom = captionBox!.y + captionBox!.height;
-  const blockCenter = (blockTop + blockBottom) / 2;
-  const topRegionCenter = topRegionBottom / 2;
-  const spaceAbove = blockTop;
-  const spaceBelow = topRegionBottom - blockBottom;
+  const imageCenter = imageBox!.x + imageBox!.width / 2;
+  const pageCenter = viewport!.width / 2;
+  expect(Math.abs(imageCenter - pageCenter)).toBeLessThanOrEqual(4);
 
-  expect(blockBottom).toBeLessThanOrEqual(topRegionBottom + 2);
-  expect(blockTop).toBeGreaterThan(16);
-  expect(blockCenter).toBeGreaterThanOrEqual(topRegionCenter - viewport!.height * 0.02);
-  expect(blockCenter).toBeLessThanOrEqual(topRegionCenter + viewport!.height * 0.06);
-  expect(spaceAbove).toBeGreaterThanOrEqual(spaceBelow - viewport!.height * 0.04);
+  // Caption sits immediately under the painting and matches its width.
+  expect(Math.abs(captionBox!.width - imageBox!.width)).toBeLessThanOrEqual(2);
+  expect(Math.abs(captionBox!.x - imageBox!.x)).toBeLessThanOrEqual(2);
+  const captionGap = captionBox!.y - (imageBox!.y + imageBox!.height);
+  expect(captionGap).toBeGreaterThanOrEqual(8);
+  expect(captionGap).toBeLessThanOrEqual(20);
+
+  // Original aspect ratio (no crop).
+  const natural = await artworkImage.evaluate((img: HTMLImageElement) => ({
+    w: img.naturalWidth,
+    h: img.naturalHeight,
+  }));
+  if (natural.w > 0 && natural.h > 0) {
+    const displayed = imageBox!.width / imageBox!.height;
+    expect(Math.abs(displayed - natural.w / natural.h)).toBeLessThan(0.03);
+  }
+
+  const topRegionBottom = (viewport!.height * 2) / 3;
+  // Tall paintings still occupy the upper viewport; wide ones may sit lower
+  // when the painting+caption block is centered above the pinned name.
+  expect(imageBox!.y).toBeGreaterThan(8);
+  expect(imageBox!.y + imageBox!.height).toBeLessThan(titleBox!.y);
+
+  // Caption stays above the pinned name, with leftover space split rather
+  // than all landing under the caption. Cap keeps the pair from detaching.
+  const gapCapToName = titleBox!.y - (captionBox!.y + captionBox!.height);
+  expect(gapCapToName).toBeGreaterThanOrEqual(16);
+  expect(gapCapToName).toBeLessThanOrEqual(120);
+  expect(captionBox!.y + captionBox!.height).toBeLessThan(titleBox!.y);
 }
 
 test.beforeAll(() => {
