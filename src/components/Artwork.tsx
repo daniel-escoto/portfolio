@@ -10,15 +10,15 @@ export default function Artwork({ hour }: ArtworkProps) {
   return (
     <div
       id="artwork"
-      className="flex w-full max-w-2xl translate-y-[2.5dvh] flex-col items-center lg:translate-y-[1dvh]"
+      className="flex w-full max-w-2xl translate-y-[2.5dvh] flex-col items-start lg:translate-y-[1dvh]"
     >
-      {/* Shrink-wrap so the caption matches the painting width, not the full max-w-2xl. */}
+      {/* Shrink-wrap so the caption matches the painting width; left-aligned with the hero column. */}
       <div className="flex w-fit max-w-full flex-col">
         <img
           key={artwork.image}
           src={artwork.image}
           alt={`${artwork.title} by ${artwork.artist}, ${artwork.date}`}
-          className="mx-auto block h-auto w-auto max-h-[calc(66.67dvh-max(0.75rem,env(safe-area-inset-top))-5.5rem)] max-w-full shrink-0 object-contain animate-hour-fade"
+          className="block h-auto w-auto max-h-[calc(66.67dvh-max(0.75rem,env(safe-area-inset-top))-5.5rem)] max-w-full shrink-0 object-contain animate-hour-fade"
           loading="eager"
         />
         <div

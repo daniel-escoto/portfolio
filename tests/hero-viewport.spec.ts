@@ -78,21 +78,40 @@ async function assertHeroAtViewportBottom(page: Page) {
   expect(gapBelowSubtitle).toBeGreaterThan(40);
 }
 
-async function assertArtworkCenteredInTopTwoThirds(page: Page) {
+async function assertArtworkLeftAlignedInTopTwoThirds(page: Page) {
   const artwork = page.locator("#artwork");
   const artworkImage = artwork.locator("img").first();
   const caption = artwork.locator("img + div");
+  const heroTitle = page.locator("#hero h1");
+  const library = page.locator("#library > div");
+  const experience = page.locator("#experience > div");
 
   await expect(artworkImage).toBeVisible();
   await expect(caption).toBeVisible();
+  await expect(heroTitle).toBeVisible();
 
   const imageBox = await artworkImage.boundingBox();
   const captionBox = await caption.boundingBox();
+  const titleBox = await heroTitle.boundingBox();
+  const libraryBox = await library.boundingBox();
+  const experienceBox = await experience.boundingBox();
   const viewport = page.viewportSize();
 
   expect(imageBox).not.toBeNull();
   expect(captionBox).not.toBeNull();
+  expect(titleBox).not.toBeNull();
+  expect(libraryBox).not.toBeNull();
+  expect(experienceBox).not.toBeNull();
   expect(viewport).not.toBeNull();
+
+  // Painting, caption, and name share one left edge (not centered in the column).
+  expect(Math.abs(imageBox!.x - titleBox!.x)).toBeLessThanOrEqual(2);
+  expect(Math.abs(captionBox!.x - titleBox!.x)).toBeLessThanOrEqual(2);
+  // Caption matches painting width.
+  expect(Math.abs(captionBox!.width - imageBox!.width)).toBeLessThanOrEqual(2);
+  // Page column left edge aligns with Library / Experience content.
+  expect(Math.abs(titleBox!.x - libraryBox!.x)).toBeLessThanOrEqual(2);
+  expect(Math.abs(titleBox!.x - experienceBox!.x)).toBeLessThanOrEqual(2);
 
   const topRegionBottom = (viewport!.height * 2) / 3;
   const blockTop = imageBox!.y;
@@ -124,7 +143,7 @@ for (const viewport of VIEWPORTS) {
     await injectSafariToolbar(page);
 
     await assertHeroAtViewportBottom(page);
-    await assertArtworkCenteredInTopTwoThirds(page);
+    await assertArtworkLeftAlignedInTopTwoThirds(page);
 
     await page.screenshot({
       path: path.join(OUTPUT_DIR, `${viewport.name}.png`),
