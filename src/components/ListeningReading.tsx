@@ -28,23 +28,23 @@ export default function ListeningReading() {
   return (
     <div
       id="library"
-      className="flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+      className="flex items-center justify-center px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
-      <div className="max-w-2xl w-full">
+      <div className="w-full max-w-2xl">
         <h2
-          className="text-2xl sm:text-3xl font-normal tracking-tight mb-6 transition-colors duration-700"
+          className="mb-1 text-2xl font-normal tracking-tight transition-colors duration-700 sm:text-3xl"
           style={{ color: "var(--hour-text)" }}
         >
           My Library
         </h2>
         {SHOW_READING ? (
           <div
-            className="flex space-x-6 mb-8 border-b transition-colors duration-700"
+            className="mb-8 flex space-x-6 border-b transition-colors duration-700"
             style={{ borderColor: "var(--hour-border)" }}
           >
             <button
               onClick={() => setActiveTab("listening")}
-              className="pb-3 text-sm sm:text-base font-medium transition-colors duration-700"
+              className="rounded-sm pb-3 text-sm font-medium transition-colors duration-700 focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-base"
               style={{
                 color:
                   activeTab === "listening"
@@ -54,13 +54,14 @@ export default function ListeningReading() {
                   activeTab === "listening"
                     ? "2px solid var(--hour-text)"
                     : "2px solid transparent",
+                outlineColor: "var(--hour-accent)",
               }}
             >
               Listening
             </button>
             <button
               onClick={() => setActiveTab("reading")}
-              className="pb-3 text-sm sm:text-base font-medium transition-colors duration-700"
+              className="rounded-sm pb-3 text-sm font-medium transition-colors duration-700 focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-base"
               style={{
                 color:
                   activeTab === "reading"
@@ -70,6 +71,7 @@ export default function ListeningReading() {
                   activeTab === "reading"
                     ? "2px solid var(--hour-text)"
                     : "2px solid transparent",
+                outlineColor: "var(--hour-accent)",
               }}
             >
               Reading
@@ -77,38 +79,38 @@ export default function ListeningReading() {
           </div>
         ) : (
           <p
-            className="mb-8 text-sm sm:text-base font-medium transition-colors duration-700"
-            style={{ color: "var(--hour-text)" }}
+            className="mb-8 text-sm font-medium transition-colors duration-700 sm:text-base"
+            style={{ color: "var(--hour-muted)" }}
           >
             Listening
           </p>
         )}
 
         {SHOW_READING && activeTab === "reading" ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-6">
             {readingData.map((item, index) => (
               <div
                 key={index}
-                className="group transition-transform hover:scale-105"
+                className="group transition-transform duration-300 hover:scale-[1.02]"
               >
                 <div
-                  className="aspect-2/3 mb-2 rounded overflow-hidden transition-colors duration-700"
+                  className="mb-2.5 aspect-2/3 overflow-hidden rounded-sm transition-colors duration-700"
                   style={{ backgroundColor: "var(--hour-surface)" }}
                 >
                   <img
                     src={item.coverImage}
                     alt={`${item.title} by ${item.author}`}
-                    className="w-full h-full object-cover"
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <h3
-                  className="text-sm font-medium truncate transition-colors duration-700"
+                  className="line-clamp-2 text-sm font-medium leading-snug transition-colors duration-700"
                   style={{ color: "var(--hour-text)" }}
                 >
                   {item.title}
                 </h3>
                 <p
-                  className="text-xs truncate transition-colors duration-700"
+                  className="mt-0.5 truncate text-xs leading-snug transition-colors duration-700"
                   style={{ color: "var(--hour-muted)" }}
                 >
                   {item.author}
@@ -117,30 +119,31 @@ export default function ListeningReading() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-6">
             {listeningData.map((item, index) => (
               <div
                 key={index}
-                className="group transition-transform hover:scale-105"
+                className="group min-w-0 transition-transform duration-300 hover:scale-[1.02]"
               >
                 <div
-                  className="aspect-square mb-2 rounded overflow-hidden transition-colors duration-700"
+                  className="mb-2.5 aspect-square overflow-hidden rounded-sm transition-colors duration-700"
                   style={{ backgroundColor: "var(--hour-surface)" }}
                 >
                   <img
                     src={item.coverImage}
                     alt={`${item.title} by ${item.artist}`}
-                    className="w-full h-full object-cover"
+                    className="h-full w-full object-cover"
+                    loading="lazy"
                   />
                 </div>
                 <h3
-                  className="text-sm font-medium truncate transition-colors duration-700"
+                  className="line-clamp-2 text-sm font-medium leading-snug transition-colors duration-700"
                   style={{ color: "var(--hour-text)" }}
                 >
                   {item.title}
                 </h3>
                 <p
-                  className="text-xs truncate transition-colors duration-700"
+                  className="mt-0.5 truncate text-xs leading-snug transition-colors duration-700"
                   style={{ color: "var(--hour-muted)" }}
                 >
                   {item.artist}

@@ -34,11 +34,11 @@ export default function WorkExperience() {
   return (
     <div
       id="experience"
-      className="flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+      className="flex items-center justify-center px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
-      <div className="max-w-2xl w-full">
+      <div className="w-full max-w-2xl">
         <h2
-          className="text-2xl sm:text-3xl font-normal tracking-tight mb-8 transition-colors duration-700"
+          className="mb-8 text-2xl font-normal tracking-tight transition-colors duration-700 sm:text-3xl"
           style={{ color: "var(--hour-text)" }}
         >
           Experience
@@ -46,10 +46,10 @@ export default function WorkExperience() {
         <div className="space-y-8">
           {workExperience.map((item, index) => (
             <div key={index} className="space-y-2">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                <div className="flex items-baseline gap-2 flex-wrap">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                   <h3
-                    className="text-base sm:text-lg font-medium transition-colors duration-700"
+                    className="text-base font-medium transition-colors duration-700 sm:text-lg"
                     style={{ color: "var(--hour-text)" }}
                   >
                     {item.link ? (
@@ -57,7 +57,8 @@ export default function WorkExperience() {
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="transition-colors duration-700 hour-accent-hover"
+                        className="rounded-sm transition-colors duration-700 hour-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2"
+                        style={{ outlineColor: "var(--hour-accent)" }}
                       >
                         {item.company}
                       </a>
@@ -73,14 +74,14 @@ export default function WorkExperience() {
                   </span>
                 </div>
                 <span
-                  className="text-sm whitespace-nowrap transition-colors duration-700"
+                  className="shrink-0 text-sm whitespace-nowrap transition-colors duration-700"
                   style={{ color: "var(--hour-muted)" }}
                 >
                   {item.dates}
                 </span>
               </div>
               <p
-                className="text-sm leading-relaxed transition-colors duration-700"
+                className="max-w-prose text-sm leading-relaxed transition-colors duration-700"
                 style={{ color: "var(--hour-muted)" }}
               >
                 {item.description}

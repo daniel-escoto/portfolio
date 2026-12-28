@@ -39,6 +39,10 @@
     color: var(--hour-accent);
   }
 
+  .hour-accent-hover:focus-visible {
+    color: var(--hour-accent);
+  }
+
   @keyframes hour-fade {
     from {
       opacity: 0.35;
